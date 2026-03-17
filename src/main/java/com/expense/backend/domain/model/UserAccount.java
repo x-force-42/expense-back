@@ -8,8 +8,11 @@ import jakarta.persistence.Table;
 @Table(name = "users")
 public class UserAccount extends BaseEntity {
 
-    @Column(name = "google_sub", nullable = false, unique = true, length = 128)
+    @Column(name = "google_sub", unique = true, length = 128)
     private String googleSub;
+
+    @Column(name = "password_hash")
+    private String passwordHash;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -30,6 +33,12 @@ public class UserAccount extends BaseEntity {
         this.pictureUrl = pictureUrl;
     }
 
+    public UserAccount(String email, String name, String passwordHash) {
+        this.email = email;
+        this.name = name;
+        this.passwordHash = passwordHash;
+    }
+
     public String getGoogleSub() {
         return googleSub;
     }
@@ -44,6 +53,10 @@ public class UserAccount extends BaseEntity {
 
     public String getPictureUrl() {
         return pictureUrl;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
     public void syncProfile(String email, String name, String pictureUrl) {
