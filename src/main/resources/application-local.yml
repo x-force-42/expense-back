@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:expense_local;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+app:
+  google:
+    client-id: ${APP_GOOGLE_CLIENT_ID:test-google-client-id.apps.googleusercontent.com}
+  security:
+    jwt-secret: ${APP_SECURITY_JWT_SECRET:test-secret-key-with-more-than-thirty-two-characters}
+    jwt-expiration-seconds: ${APP_SECURITY_JWT_EXPIRATION_SECONDS:86400}

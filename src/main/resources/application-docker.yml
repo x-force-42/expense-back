@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/expense_backend
+    username: postgres
+    password: postgres
+
+app:
+  google:
+    client-id: ${APP_GOOGLE_CLIENT_ID:your-google-client-id.apps.googleusercontent.com}
+  security:
+    jwt-secret: ${APP_SECURITY_JWT_SECRET:change-me-to-a-very-long-random-secret-change-me}
+    jwt-expiration-seconds: ${APP_SECURITY_JWT_EXPIRATION_SECONDS:86400}
