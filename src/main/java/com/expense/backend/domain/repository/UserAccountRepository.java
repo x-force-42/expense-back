@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface UserAccountRepository extends JpaRepository<UserAccount, UUID> {
     Optional<UserAccount> findByGoogleSub(String googleSub);
+    Optional<UserAccount> findByEmail(String email);
 }

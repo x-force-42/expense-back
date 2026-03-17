@@ -1,0 +1,2 @@
+ALTER TABLE users ADD COLUMN password_hash VARCHAR(255);
+ALTER TABLE users ALTER COLUMN google_sub DROP NOT NULL;
